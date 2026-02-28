@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Fetch Posts</title>
+    <script src="./jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        #postsContainer {
+            width: 80%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: #007bff;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: rgb(28, 28, 245);
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <button class="but1">Get Posts</button>
+
+    <div id="postsContainer"></div>
+
+    <script>
+
+
+
+        $(".but1").click(function () {
+
+            $("#postsContainer").empty();
+
+            $.get("https://jsonplaceholder.typicode.com/posts", function (data) {
+
+                data.slice(0, 10).forEach(function (post) {
+
+                    const card = $("<div>").addClass("card");
+                    const title = $("<h3>").text(post.title);
+                    const body = $("<p>").text(post.body);
+
+                    card.append(title);
+                    card.append(body);
+
+                    $("#postsContainer").append(card);
+                });
+
+              
+                const moreBtn = $("<button>")
+                    .text("Load More")
+                    .addClass("btn2");
+
+                $("#postsContainer").append(moreBtn);
+            });
+        });
+
+       
+        $(document).on("click", ".btn2", function () {
+
+            $("#postsContainer").empty();
+
+            $.get("https://jsonplaceholder.typicode.com/posts", function (data) {
+
+                data.forEach(function (post) {
+
+                    const card = $("<div>").addClass("card");
+                    const title = $("<h3>").text(post.title);
+                    const body = $("<p>").text(post.body);
+
+                    card.append(title);
+                    card.append(body);
+
+                    $("#postsContainer").append(card);
+                });
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

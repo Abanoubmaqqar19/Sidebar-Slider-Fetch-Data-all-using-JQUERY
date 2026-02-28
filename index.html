@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Image Slider</title>
+    <script src="./jquery-3.7.1.min.js"></script>
+    <style>
+        /* Reset & body */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+        }
+
+        /* Gallery Slider */
+        .slider {
+            margin: 30px auto;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+            background-color: #ebebec;
+            padding: 10px;
+        }
+
+        .slider img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .slider img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Lightbox / overlay */
+        #sider {
+            display: none;
+            /* hidden initially */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Large image inside slider */
+        #sider img {
+            max-width: 90%;
+            max-height: 70%;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        /* Buttons container */
+        #sider .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        #sider button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #sider button:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Gallery Thumbnails -->
+    <div class="slider">
+        <img src="./s1.jpg" alt="">
+        <img src="./s2.jpg" alt="">
+        <img src="./s3.jpg" alt="">
+        <img src="./s4.jpg" alt="">
+    </div>
+
+    <!-- Lightbox / Overlay -->
+    <div id="sider">
+        <img id="sider-img" src="" alt="">
+        <div class="controls">
+            <button id="prev">Prev</button>
+            <button id="next">Next</button>
+            <button id="close">Close</button>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            const images = $(".slider img");
+            let currentIndex = 0;
+
+            // Open lightbox on click
+            images.click(function () {
+                currentIndex = images.index(this);
+                $("#sider").css("display","flex");
+                $("#sider-img").attr("src", $(this).attr("src"));
+                $("#sider").slideDown("slow"); // smooth slide down
+            });
+
+            // Next image
+            $("#next").click(function () {
+                currentIndex = (currentIndex + 1) % images.length;
+                $("#sider-img").attr("src", images.eq(currentIndex).attr("src"));
+            });
+
+            // Previous image
+            $("#prev").click(function () {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                $("#sider-img").attr("src", images.eq(currentIndex).attr("src"));
+            });
+
+            // Close lightbox
+            $("#close").click(function () {
+                $("#sider").slideUp("slow");
+            });
+        });
+
+
+
+
+
+        
+    </script>
+
+</body>
+
+</html>
